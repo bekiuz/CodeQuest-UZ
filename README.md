@@ -9,10 +9,16 @@ Dasturlash asoslarini o‘rganish uchun kichik interaktiv quiz prototipi.
 - XP va daraja hisobini yuritish.
 - Savolga qayta javob berib XP ni takror yig‘ishni cheklash.
 - Quiz progressi va yig‘ilgan XP ma’lumotlarini brauzer `localStorage` xotirasida saqlash.
+- Saqlangan XP va savol indekslarini tekshirish; buzilgan yoki takroriy yozuvlarni normallashtirish.
+- Brauzer xotirasi bloklanganida quizni saqlash xatosisiz davom ettirish.
 
 ## Ishga tushirish
 
 `index.html` faylini brauzerda oching yoki GitHub Pages orqali joylashtiring. Build vositasi va API kaliti talab qilinmaydi.
+
+## Tekshiruv
+
+`node --test tests/*.test.cjs` buyrug‘i progress saqlash va noto‘g‘ri ma’lumotlarni normallashtirish testlarini ishga tushiradi. GitHub Actions ushbu testlarni Pull Request va `main` pushlarida bajaradi.
 
 ## MVP chegaralari
 
