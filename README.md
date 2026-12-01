@@ -10,6 +10,8 @@ Dasturlash asoslarini o‘rganish uchun kichik interaktiv quiz prototipi.
 - Savolga qayta javob berib XP ni takror yig‘ishni cheklash.
 - Quiz progressi va yig‘ilgan XP ma’lumotlarini brauzer `localStorage` xotirasida saqlash.
 
+- XP va olingan savollar progressini JSON faylga zaxiralash va tiklash.
+
 ## Ishga tushirish
 
 `index.html` faylini brauzerda oching yoki GitHub Pages orqali joylashtiring. Build vositasi va API kaliti talab qilinmaydi.
