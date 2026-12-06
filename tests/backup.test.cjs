@@ -1,0 +1,7 @@
+const test=require("node:test");const assert=require("node:assert/strict");const {createBackup,parseBackup,restoreBackup}=require("../backup.js");
+function storage(seed={}){const m=new Map(Object.entries(seed));return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),data:m};}
+test("creates a versioned backup and removes duplicate earned indexes",()=>{const b=createBackup({xp:20,earned:[0,1,1]});assert.equal(b.app,"CodeQuest-UZ");assert.deepEqual(b.earned,[0,1]);});
+test("rejects malformed JSON and unsupported backup versions",()=>{assert.throws(()=>parseBackup("{bad",5));assert.throws(()=>parseBackup({app:"CodeQuest-UZ",version:99,xp:0,earned:[]},5));});
+test("rejects indexes outside the current quiz and inconsistent XP",()=>{assert.throws(()=>parseBackup({app:"CodeQuest-UZ",version:1,xp:10,earned:[5]},5));assert.throws(()=>parseBackup({app:"CodeQuest-UZ",version:1,xp:0,earned:[0]},5));});
+test("restores valid progress into the existing storage keys",()=>{const s=storage();const out=restoreBackup(s,{app:"CodeQuest-UZ",version:1,xp:20,earned:[0,1]},5);assert.deepEqual(out,{xp:20,earned:[0,1]});assert.equal(s.data.get("cqXP"),"20");assert.equal(s.data.get("cqEarned"),"[0,1]");});
+test("does not change existing progress when backup validation fails",()=>{const s=storage({cqXP:"30",cqEarned:"[0,1,2]"});assert.throws(()=>restoreBackup(s,{app:"wrong",version:1,xp:0,earned:[]},5));assert.equal(s.data.get("cqXP"),"30");assert.equal(s.data.get("cqEarned"),"[0,1,2]");});
