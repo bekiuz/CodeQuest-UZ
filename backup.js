@@ -1,0 +1,8 @@
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;if(root)root.CodeQuestBackup=api;})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const VERSION=1;
+function createBackup(progress){if(!progress||!Number.isSafeInteger(progress.xp)||progress.xp<0||!Array.isArray(progress.earned))throw new TypeError("Progress noto‘g‘ri");return {app:"CodeQuest-UZ",version:VERSION,createdAt:new Date().toISOString(),xp:progress.xp,earned:[...new Set(progress.earned)]};}
+function parseBackup(input,questionCount){let data;try{data=typeof input==="string"?JSON.parse(input):input;}catch(_){throw new Error("JSON faylni o‘qib bo‘lmadi");}if(!data||data.app!=="CodeQuest-UZ"||data.version!==VERSION||!Number.isSafeInteger(data.xp)||data.xp<0||!Array.isArray(data.earned))throw new Error("Zaxira fayli formati noto‘g‘ri");const earned=[...new Set(data.earned)];if(earned.some(x=>!Number.isSafeInteger(x)||x<0||x>=questionCount))throw new Error("Zaxirada nomaqbul savol indeksi bor");if(data.xp>questionCount*10||data.xp<earned.length*10)throw new Error("XP miqdori progress bilan mos emas");return {xp:data.xp,earned};}
+function restoreBackup(storage,backup,questionCount){const clean=parseBackup(backup,questionCount);const oldXp=storage.getItem("cqXP"),oldEarned=storage.getItem("cqEarned");try{storage.setItem("cqXP",String(clean.xp));storage.setItem("cqEarned",JSON.stringify(clean.earned));return clean;}catch(error){try{if(oldXp===null)storage.removeItem("cqXP");else storage.setItem("cqXP",oldXp);if(oldEarned===null)storage.removeItem("cqEarned");else storage.setItem("cqEarned",oldEarned);}catch(_){}throw error;}}
+return {createBackup,parseBackup,restoreBackup};
+});
