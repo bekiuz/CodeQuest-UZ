@@ -4,7 +4,7 @@ const APP="CodeQuest-UZ",SLUG="codequest-uz";
 const $=id=>document.getElementById(id);
 const safeParse=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));return value===null?fallback:value}catch(_){return fallback}};
 const read=()=>({xp:Number(localStorage.getItem("cqXP")||"0"),earned:safeParse("cqEarned",[])});
-const validate=(d)=>Number.isSafeInteger(d.xp)&&d.xp>=0&&Array.isArray(d.earned)&&d.earned.length<=10000&&d.earned.every(x=>Number.isInteger(x)&&x>=0&&x<10000);
+const validate=(d)=>Number.isSafeInteger(d.xp)&&d.xp>=0&&Array.isArray(d.earned)&&d.earned.length<=qs.length&&new Set(d.earned).size===d.earned.length&&d.earned.every(x=>Number.isInteger(x)&&x>=0&&x<qs.length)&&d.xp===d.earned.length*10;
 const restore=(d)=>{localStorage.setItem("cqXP",String(d.xp));localStorage.setItem("cqEarned",JSON.stringify([...new Set(d.earned)]))};
 const status=$("backup-status"),file=$("backup-file");
 function say(message){status.textContent=message}
